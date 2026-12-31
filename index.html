@@ -2,10 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050719">
-<link rel="preconnect" href="https://www.youtube.com">
-<link rel="preconnect" href="https://www.google.com">
-<link rel="preconnect" href="https://i.ytimg.com">
-<link rel="dns-prefetch" href="//www.youtube.com">
+
 <title>Đêm hội pháo hoa · Chúc mừng năm mới 2027</title>
 <style>
 :root{--gold:#ffe09a;--pink:#ff8acb;--blue:#8bdcff}
@@ -28,7 +25,7 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 @media(max-height:650px){.year{font-size:clamp(60px,13vh,125px)}.wish{font-size:clamp(12px,2.2vh,16px);line-height:1.45;margin-top:8px}.signature{margin-top:8px}.rule{margin:8px auto}}
 @media(max-width:520px){.content{padding:18px}.kicker{letter-spacing:.24em}.wish{max-width:96%}}
 .music-player{position:fixed;z-index:9;top:10px;right:10px;width:205px;height:48px;padding:5px 9px;display:flex;align-items:center;gap:9px;border:1px solid #ffe09a99;border-radius:28px;background:linear-gradient(135deg,#101936ee,#3a1c3be8);box-shadow:0 5px 22px #0009,0 0 16px #ffcf6a33;opacity:0;pointer-events:none;transition:opacity .2s ease}
-.music-player iframe{position:absolute;width:1px;height:1px;left:-4px;top:-4px;opacity:0;pointer-events:none;border:0}
+.music-player audio{display:none}
 .music-toggle{width:34px;height:34px;flex:0 0 34px;border:1px solid #ffe3a8;border-radius:50%;background:#ffe1a0;color:#3b1d26;font-size:15px;font-weight:900;cursor:pointer}
 .music-meta{min-width:0;text-align:left;line-height:1.15}
 .music-name{font-size:11px;font-weight:850;letter-spacing:.02em;color:#fff0c6;white-space:nowrap}
@@ -154,7 +151,7 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
  </div>
 </section>
 
-<div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ BẮT ĐẦU ĐÊM HỘI</div><div class="music-player" id="music-player" aria-label="Trình phát nhạc năm mới"><button class="music-toggle" id="music-toggle" type="button" aria-label="Phát hoặc tạm dừng nhạc">▶</button><div class="music-meta"><div class="music-name">♫ NHẠC CHÚC MỪNG NĂM MỚI</div><div class="music-state" id="music-state">Chạm màn hình để phát</div></div><iframe id="yt-music" title="Nguồn nhạc nền" src="https://www.youtube.com/embed/tkAwq2_9Ndg?autoplay=0&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fvuviet11.github.io" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ BẮT ĐẦU ĐÊM HỘI</div><div class="music-player" id="music-player" aria-label="Trình phát nhạc năm mới"><button class="music-toggle" id="music-toggle" type="button" aria-label="Phát hoặc tạm dừng nhạc">▶</button><div class="music-meta"><div class="music-name">♫ AULD LANG SYNE · NHẠC NĂM MỚI</div><div class="music-state" id="music-state">Chạm màn hình để phát</div></div><audio id="bg-music" preload="none" loop><source src="https://upload.wikimedia.org/wikipedia/commons/a/ae/Auld_Lang_Syne_New_Year%27s_Eve.ogg" type="audio/ogg"></audio></div>
 <script>
 (()=>{
 const messages={
@@ -193,25 +190,13 @@ document.getElementById("letter-close").addEventListener("click",()=>{
 const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");let w,h,dpr,particles=[],rockets=[],waves=[],musicStarted=false,audio=null,lastLaunch=0,lastMusic=0,lastFrame=0;
 const rand=(a,b)=>Math.random()*(b-a)+a;const colors=[45,330,195,275,12,55,215];
 function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener("resize",resize);resize();
-const player=document.getElementById("yt-music");
-let playerReady=false;
-player.addEventListener("load",()=>{playerReady=true;if(musicStarted)enableMusic()});
-function enableMusic(){
- if(!playerReady)return;
- const win=player.contentWindow;
- if(!win)return;
- win.postMessage(JSON.stringify({event:"command",func:"unMute",args:[]}),"*");
- win.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*");
- win.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
-}
+const player=document.getElementById("bg-music");
+async function enableMusic(){try{await player.play();document.getElementById("music-state").textContent="Đang phát · Auld Lang Syne";document.getElementById("music-toggle").textContent="Ⅱ";}catch(e){document.getElementById("music-state").textContent="Chạm nút để phát nhạc";document.getElementById("music-toggle").textContent="▶";}}
 document.getElementById("music-toggle").addEventListener("click",e=>{
  e.stopPropagation();
  if(!musicStarted){startAudio();return;}
  const btn=document.getElementById("music-toggle"),state=document.getElementById("music-state");
- const fn=btn.textContent==="Ⅱ"?"pauseVideo":"playVideo";
- player.contentWindow?.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*");
- btn.textContent=fn==="pauseVideo"?"▶":"Ⅱ";
- state.textContent=fn==="pauseVideo"?"Đã tạm dừng":"Đang phát nhạc";
+ if(!player.paused){player.pause();btn.textContent="▶";state.textContent="Đã tạm dừng";}else{enableMusic();}
 });
 function startAudio(){
  if(!musicStarted){
