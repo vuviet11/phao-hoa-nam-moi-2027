@@ -48,13 +48,21 @@ const messages={
 "dinh-hoan":{greeting:"🎆 GỬI NGUYỄN ĐÌNH HOÀN 🎆",wish:"Chúc Hoàn năm 2027 nhiều sức khỏe, may mắn và luôn giữ được nhiệt huyết. Chúc mọi kế hoạch đều tiến triển tốt, công việc có bước tiến mới, tài chính vững vàng và cuộc sống có thật nhiều niềm vui. Hy vọng năm nay sẽ mang đến cho ông nhiều bất ngờ thú vị và thành công ngoài mong đợi!",signature:"✨ Chúc ông một năm rực rỡ!"}
 };
 const msg=messages[new URLSearchParams(location.search).get("to")];if(msg){greeting.textContent=msg.greeting;wish.textContent=msg.wish;signature.textContent=msg.signature}
-const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");let w,h,dpr,particles=[],rockets=[],waves=[],musicStarted=false,lastLaunch=0,lastMusic=0,lastFrame=0;
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");let w,h,dpr,particles=[],rockets=[],waves=[],musicStarted=false,audio=null,lastLaunch=0,lastMusic=0,lastFrame=0;
 const rand=(a,b)=>Math.random()*(b-a)+a;const colors=[45,330,195,275,12,55,215];
 function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener("resize",resize);resize();
 function startAudio(){
- if(musicStarted)return;musicStarted=true;
  const player=document.getElementById("yt-music");
- player.src="https://www.youtube-nocookie.com/embed/tkAwq2_9Ndg?autoplay=1&playsinline=1&rel=0";
+ if(!musicStarted){
+  musicStarted=true;
+  player.src="https://www.youtube.com/embed/tkAwq2_9Ndg?autoplay=1&playsinline=1&controls=1&rel=0";
+  player.style.display="block";
+ }
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(AC&&!audio){audio=new AC();}
+  if(audio&&audio.state==="suspended")audio.resume();
+ }catch(e){}
 }
 function boomSound(){if(!audio||audio.state!=="running")return;const now=audio.currentTime;const o=audio.createOscillator(),g=audio.createGain();o.type="triangle";o.frequency.setValueAtTime(rand(85,135),now);o.frequency.exponentialRampToValueAtTime(38,now+.42);g.gain.setValueAtTime(.22,now);g.gain.exponentialRampToValueAtTime(.001,now+.48);o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+.5)}
 function explode(x,y,hue){
