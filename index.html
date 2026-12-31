@@ -39,9 +39,9 @@
     <div class="eyebrow">Một khởi đầu mới · Một hành trình mới</div>
     <h1>CHÚC MỪNG</h1>
     <div class="year">2027</div>
-    <p class="wish">Chúc bạn và gia đình một năm mới <b>bình an – mạnh khỏe – hạnh phúc</b>.<br>
-      Mong mọi điều tốt đẹp sẽ đến, mọi dự định đều thành công và mỗi ngày đều ngập tràn niềm vui!</p>
-    <div class="signature">✨ HAPPY NEW YEAR ✨</div>
+    <div class="signature" id="greeting" style="font-size:clamp(16px,2.5vw,22px);margin-top:20px">✨ HAPPY NEW YEAR ✨</div>
+    <p class="wish" id="wish">Chúc bạn và gia đình một năm mới bình an, mạnh khỏe, hạnh phúc. Mong mọi điều tốt đẹp sẽ đến!</p>
+    <div class="signature" id="signature">✨ HAPPY NEW YEAR 2027 ✨</div>
   </main>
   <div class="hint">ÂM THANH CÓ THỂ BẬT / TẮT</div>
   <div class="actions">
@@ -50,6 +50,40 @@
   </div>
 <script>
 (() => {
+  const messages = {
+    "me": {
+      greeting: "❤️ GỬI MẸ ĐỖ THỊ HOA ❤️",
+      wish: "Con chúc mẹ năm mới 2027 thật nhiều sức khỏe, luôn bình an và vui vẻ. Mong mỗi ngày của mẹ đều ngập tràn tiếng cười, mọi lo toan vơi bớt và gia đình mình lúc nào cũng sum vầy, ấm áp. Con chỉ mong mẹ luôn khỏe mạnh, hạnh phúc và ở bên chúng con thật lâu. Con yêu mẹ!",
+      signature: "❤️ Con yêu mẹ nhiều!"
+    },
+    "anh-duc": {
+      greeting: "🎉 GỬI ANH VŨ XUÂN ĐỨC 🎉",
+      wish: "Chúc anh trai năm 2027 thật bản lĩnh, mạnh khỏe và gặp nhiều may mắn. Công việc thuận lợi, dự định nào cũng sớm thành hiện thực, tiền tài rủng rỉnh và lúc nào cũng giữ được tinh thần vui vẻ. Chúc anh em mình luôn gắn bó, có nhiều dịp vui vẻ bên nhau!",
+      signature: "🥂 Chúc anh một năm bứt phá!"
+    },
+    "tien-si": {
+      greeting: "🤜🤛 GỬI TRẦN NGUYỄN TIẾN SĨ 🤛🤜",
+      wish: "Từ những ngày lớp 6 cấp 2 đến giờ, khi cả hai đã 24 tuổi, đúng là một chặng đường dài với đủ chuyện vui buồn và kỷ niệm khó quên. Chúc ông năm 2027 sức khỏe dồi dào, công việc hanh thông, tiền vào đều đều, tình duyên thuận lợi và luôn đạt được điều mình mong muốn. Mong tình bạn của chúng ta vẫn bền như vậy, sau này còn nhiều chuyến đi và câu chuyện để kể!",
+      signature: "🔥 Bạn thân từ lớp 6 – mãi chiến hữu!"
+    },
+    "dinh-hoang": {
+      greeting: "🥳 GỬI NGUYỄN ĐÌNH HOÀNG 🥳",
+      wish: "Chúc Hoàng năm mới 2027 luôn khỏe mạnh, vui vẻ và gặp thật nhiều cơ hội tốt. Mong công việc ngày càng suôn sẻ, mục tiêu đặt ra đều hoàn thành, tài lộc ngày một khởi sắc và những điều không vui của năm cũ sẽ ở lại phía sau. Năm mới có thêm nhiều trải nghiệm đáng nhớ nhé!",
+      signature: "🍻 Năm mới vui hết mình nhé!"
+    },
+    "dinh-hoan": {
+      greeting: "🎆 GỬI NGUYỄN ĐÌNH HOÀN 🎆",
+      wish: "Chúc Hoàn năm 2027 nhiều sức khỏe, may mắn và luôn giữ được nhiệt huyết. Chúc mọi kế hoạch đều tiến triển tốt, công việc có bước tiến mới, tài chính vững vàng và cuộc sống có thật nhiều niềm vui. Hy vọng năm nay sẽ mang đến cho ông nhiều bất ngờ thú vị và thành công ngoài mong đợi!",
+      signature: "✨ Chúc ông một năm rực rỡ!"
+    }
+  };
+  const recipient = new URLSearchParams(window.location.search).get("to");
+  const message = messages[recipient];
+  if (message) {
+    document.getElementById("greeting").textContent = message.greeting;
+    document.getElementById("wish").textContent = message.wish;
+    document.getElementById("signature").textContent = message.signature;
+  }
   const canvas = document.getElementById('sky'), ctx = canvas.getContext('2d');
   let w, h, dpr, particles = [], rockets = [], soundOn = false, audio;
   const rand = (a,b) => Math.random()*(b-a)+a;
