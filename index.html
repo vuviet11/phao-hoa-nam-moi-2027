@@ -27,20 +27,24 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 @keyframes shine{to{background-position:260% center}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pulse{50%{transform:scale(1.035);filter:brightness(1.25)}}@keyframes blink{50%{opacity:.38}}
 @media(max-height:650px){.year{font-size:clamp(60px,13vh,125px)}.wish{font-size:clamp(12px,2.2vh,16px);line-height:1.45;margin-top:8px}.signature{margin-top:8px}.rule{margin:8px auto}}
 @media(max-width:520px){.content{padding:18px}.kicker{letter-spacing:.24em}.wish{max-width:96%}}
-.music-player{position:fixed;z-index:6;right:12px;bottom:12px;width:260px;height:146px;border:1px solid #ffe09a88;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px #0009;background:#080d25;opacity:0;pointer-events:none;transition:opacity .2s ease}
-.music-player iframe{display:block;border:0;width:260px;height:146px}
-@media(max-width:520px){.music-player{width:190px;height:107px;right:8px;bottom:8px}.music-player iframe{width:190px;height:107px}.tap{bottom:120px;max-width:90%;text-align:center}}
+.music-player{position:fixed;z-index:9;top:10px;right:10px;width:205px;height:48px;padding:5px 9px;display:flex;align-items:center;gap:9px;border:1px solid #ffe09a99;border-radius:28px;background:linear-gradient(135deg,#101936ee,#3a1c3be8);box-shadow:0 5px 22px #0009,0 0 16px #ffcf6a33;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.music-player iframe{position:absolute;width:1px;height:1px;left:-4px;top:-4px;opacity:0;pointer-events:none;border:0}
+.music-toggle{width:34px;height:34px;flex:0 0 34px;border:1px solid #ffe3a8;border-radius:50%;background:#ffe1a0;color:#3b1d26;font-size:15px;font-weight:900;cursor:pointer}
+.music-meta{min-width:0;text-align:left;line-height:1.15}
+.music-name{font-size:11px;font-weight:850;letter-spacing:.02em;color:#fff0c6;white-space:nowrap}
+.music-state{font-size:9px;color:#cbd8f7;margin-top:3px;white-space:nowrap}
+@media(max-width:520px){.music-player{top:8px;right:8px;width:174px;height:42px;padding:4px 7px;gap:7px}.music-toggle{width:30px;height:30px;flex-basis:30px}.music-name{font-size:10px}.music-state{font-size:8px}.tap{bottom:158px;max-width:90%;text-align:center}}
 
 /* New Year zodiac story */
 .story{position:fixed;z-index:4;inset:auto 0 8px;display:grid;place-items:center;padding:6px;background:transparent;backdrop-filter:none;overflow:visible;pointer-events:none}
 .story-inner{position:relative;width:min(920px,100%);max-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;pointer-events:none}
 .story-title{display:none;font-size:clamp(19px,3.4vw,34px);font-weight:900;letter-spacing:.04em;color:#ffe5a5;text-shadow:0 0 20px #ff9f42;margin:0}
 .story-sub{display:none;font-size:clamp(12px,1.8vw,16px);color:#f6e8c7;margin:0}
-.zodiac-scene{position:relative;width:min(760px,94vw);height:clamp(165px,27vh,255px);pointer-events:auto;border:1px solid #ffd98b66;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#101b46e8,#352044c9 72%,#8b4b37aa);box-shadow:0 18px 60px #0009,inset 0 0 50px #ffbd5630}
+.zodiac-scene{position:relative;width:min(650px,94vw);height:clamp(145px,20vh,185px);pointer-events:auto;border:1px solid #ffd98b66;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#101b46e8,#352044c9 72%,#8b4b37aa);box-shadow:0 18px 60px #0009,inset 0 0 50px #ffbd5630}
 .zodiac-scene:before{content:"";position:absolute;inset:auto -10% -30% -10%;height:55%;background:radial-gradient(ellipse,#f9a94b55,transparent 68%);filter:blur(12px)}
 .zodiac-year{position:absolute;top:12px;font-size:clamp(11px,2vw,17px);font-weight:900;letter-spacing:.18em;color:#ffe8b3;text-shadow:0 0 14px #ffad48}
 .year26{left:8%}.year27{right:8%}
-.horse,.goat{position:absolute;bottom:5%;width:clamp(112px,16vw,158px);height:auto;filter:drop-shadow(0 12px 12px #0008);user-select:none}
+.horse,.goat{position:absolute;bottom:3%;width:clamp(105px,14vw,135px);height:auto;filter:drop-shadow(0 12px 12px #0008);user-select:none}
 .horse{left:12%;transform-origin:60% 65%;animation:horseKnockout 1.45s 2.08s cubic-bezier(.16,.78,.25,1) forwards}
 .horse svg,.goat svg{display:block;width:100%;height:auto;overflow:visible}
 .goat{right:13%;transform-origin:58% 78%;animation:goatCharge 2.15s .25s cubic-bezier(.35,.05,.7,.95) both,goatBow .85s 2.75s ease-in-out forwards}
@@ -71,7 +75,8 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 @keyframes envelopeFloat{50%{translate:0 -8px}}
 @keyframes letterFly{0%{transform:translate(0,0) scale(1) rotate(-5deg)}65%{transform:translate(var(--fly-x),var(--fly-y)) scale(1.65) rotate(5deg)}100%{transform:translate(var(--fly-x),var(--fly-y)) scale(1.9) rotate(0);opacity:0}}
 @keyframes letterUnfold{0%{opacity:0;transform:translate(-50%,-50%) perspective(900px) rotateX(-82deg) scaleY(.15)}55%{opacity:1;transform:translate(-50%,-50%) perspective(900px) rotateX(12deg) scaleY(1.04)}100%{opacity:1;transform:translate(-50%,-50%) perspective(900px) rotateX(0) scaleY(1)}}
-@media(max-width:520px){.letter{width:90%;max-height:86%;padding:18px 16px}.letter h2{font-size:23px}.letter p{font-size:14px;line-height:1.5}.zodiac-scene{height:290px}.horse{left:1%;bottom:5%;width:clamp(105px,29vw,145px)}.goat{right:1%;bottom:5%;width:clamp(108px,30vw,150px)}.envelope{right:18%;bottom:10%}.offer-text{top:8%;right:4%;max-width:44%}.letter{max-height:90%;width:92%;padding:14px 12px}.letter h2{font-size:21px}.letter p{font-size:13px;line-height:1.45}}
+@media(max-width:520px){.content{padding:16px 12px 0}.kicker{font-size:9px;letter-spacing:.18em}h1{font-size:clamp(31px,8vw,42px);margin-top:7px}.year{font-size:clamp(62px,17vw,88px);line-height:.9}.rule{margin:5px auto}.greeting{font-size:clamp(12px,3.1vw,15px);line-height:1.25}.wish,.signature{display:none}.story{bottom:8px;padding:0 5px}.story-inner{gap:3px}.zodiac-scene{height:clamp(125px,18vh,155px);border-radius:16px}.horse{left:2%;bottom:2%;width:clamp(90px,25vw,118px)}.goat{right:2%;bottom:2%;width:clamp(92px,26vw,122px)}.envelope{right:24%;bottom:8%;width:68px;height:46px}.offer-text{top:8%;right:4%;max-width:42%;font-size:11px}.year26,.year27{top:7px;font-size:9px}.scream{top:20%;font-size:17px}.letter{max-height:90%;width:92%;padding:14px 12px}.letter h2{font-size:21px}.letter p{font-size:13px;line-height:1.45}.tap{bottom:160px}}
+@media(max-height:650px){.story{bottom:4px}.zodiac-scene{height:clamp(110px,18vh,145px)}.content{padding-top:10px}.year{font-size:clamp(58px,12vh,90px)}.wish,.signature{display:none}}
 @media(prefers-reduced-motion:reduce){.horse,.goat,.envelope,.story-hint{animation:none!important}.story *{transition:none!important}}
 
 </style>
@@ -93,33 +98,44 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
   <div class="zodiac-scene">
    <div class="zodiac-year year26">2026 · BÍNH NGỌ</div><div class="zodiac-year year27">2027 · ĐINH MÙI</div>
    <div class="horse" aria-label="Linh vật ngựa năm 2026">
-    <svg viewBox="0 0 220 190" role="img" aria-hidden="true">
-     <ellipse cx="106" cy="150" rx="72" ry="13" fill="#170f1d" opacity=".3"/>
-     <path d="M49 88 Q20 75 25 42 Q39 62 54 57" fill="none" stroke="#63301f" stroke-width="10" stroke-linecap="round"/>
-     <path d="M57 91 Q43 116 48 151 L62 151 76 111 129 115 145 153 160 153 160 105 137 79Z" fill="#b96a35" stroke="#63301f" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M67 104 Q87 122 124 109" fill="none" stroke="#f4bd78" stroke-width="7" stroke-linecap="round"/>
-     <path d="M126 91 Q139 56 160 38 L181 45 Q191 63 178 91 L154 111Z" fill="#c77a42" stroke="#63301f" stroke-width="5"/>
-     <path d="M155 43 Q148 17 162 8 Q166 28 177 37 M176 44 Q187 21 201 23 Q192 43 183 54" fill="#63301f" stroke="#63301f" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M179 76 Q199 74 207 88 Q199 105 178 101 L164 91Z" fill="#e8a36c" stroke="#63301f" stroke-width="4"/>
-     <circle cx="174" cy="65" r="5" fill="#21131a"/><circle cx="176" cy="63" r="1.5" fill="#fff"/>
-     <path d="M184 91 Q194 84 201 91" fill="none" stroke="#55231f" stroke-width="3" stroke-linecap="round"/>
-     <path d="M91 80 Q76 52 93 29 Q100 59 110 67 Q120 40 136 32 Q134 67 119 88" fill="#4a2420" stroke="#63301f" stroke-width="4"/>
-     <path d="M48 145 L43 169 65 169 69 147 M143 145 L140 169 162 169 159 146" fill="#63301f" stroke="#63301f" stroke-width="5"/>
+    <svg viewBox="0 0 240 210" role="img" aria-hidden="true">
+     <ellipse cx="115" cy="187" rx="82" ry="12" fill="#120b16" opacity=".35"/>
+     <path d="M55 126 Q24 120 22 88 Q39 100 52 104 Q31 77 42 54 Q59 78 65 103" fill="none" stroke="#4b211c" stroke-width="12" stroke-linecap="round"/>
+     <path d="M57 112 Q72 85 126 91 Q164 94 177 125 L167 166 145 166 137 135 88 137 77 168 55 168 49 137Z" fill="#b96935" stroke="#63301f" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M74 113 Q108 129 150 111" fill="none" stroke="#e9ae71" stroke-width="8" stroke-linecap="round"/>
+     <path d="M127 103 Q133 70 155 49 Q173 34 193 49 L202 76 Q201 105 176 119 L151 125Z" fill="#c77b43" stroke="#63301f" stroke-width="5"/>
+     <path d="M157 54 Q143 26 157 9 Q173 26 174 48 M184 52 Q195 25 215 31 Q202 53 193 65" fill="#6b3022" stroke="#63301f" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M181 86 Q207 77 223 97 Q218 119 188 115 L168 103Z" fill="#efb17d" stroke="#63301f" stroke-width="4"/>
+     <ellipse cx="219" cy="101" rx="4" ry="3" fill="#4a241d"/>
+     <ellipse cx="179" cy="77" rx="8" ry="11" fill="#fff"/><circle cx="181" cy="78" r="5" fill="#21131a"/><circle cx="183" cy="75" r="2" fill="#fff"/>
+     <path d="M187 111 Q201 120 214 109" fill="none" stroke="#59231e" stroke-width="3" stroke-linecap="round"/>
+     <path d="M111 93 Q92 58 111 30 Q118 56 132 68 Q139 39 160 27 Q157 68 140 96" fill="#4b2420" stroke="#63301f" stroke-width="4"/>
+     <path d="M59 162 L54 190 78 190 82 163 M144 160 L143 190 166 190 163 160" fill="#51271e" stroke="#63301f" stroke-width="5"/>
     </svg>
    </div>
    <div class="goat" aria-label="Linh vật dê năm 2027">
-    <svg viewBox="0 0 220 190" role="img" aria-hidden="true">
-     <ellipse cx="111" cy="153" rx="72" ry="12" fill="#170f1d" opacity=".3"/>
-     <path d="M48 92 Q24 73 30 49 Q47 62 57 72" fill="none" stroke="#f4e6c8" stroke-width="9" stroke-linecap="round"/>
-     <path d="M57 86 Q46 111 53 148 L72 148 82 111 133 113 145 151 163 151 161 103 139 79Z" fill="#f0dfbd" stroke="#816347" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M64 105 Q96 124 132 107" fill="none" stroke="#fff8e9" stroke-width="8" stroke-linecap="round"/>
-     <path d="M130 91 Q137 57 157 43 L180 49 Q193 67 179 94 L155 111Z" fill="#f2e2c5" stroke="#816347" stroke-width="5"/>
-     <path d="M157 49 Q143 23 155 9 Q169 25 170 43 M178 48 Q190 24 205 30 Q195 48 184 58" fill="#d9a95f" stroke="#816347" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M177 82 Q200 76 208 91 Q201 109 180 103 L165 93Z" fill="#f7d8bb" stroke="#816347" stroke-width="4"/>
-     <circle cx="174" cy="68" r="5" fill="#29201a"/><circle cx="176" cy="66" r="1.5" fill="#fff"/>
-     <path d="M184 94 Q193 100 201 93" fill="none" stroke="#7c4035" stroke-width="3" stroke-linecap="round"/>
-     <path d="M48 143 L43 168 65 168 70 146 M143 144 L140 168 163 168 159 145" fill="#e6d2ac" stroke="#816347" stroke-width="5"/>
-     <path d="M70 78 Q63 55 77 43 M88 77 Q91 51 105 44" fill="none" stroke="#fff8e9" stroke-width="7" stroke-linecap="round"/>
+    <svg viewBox="0 0 240 210" role="img" aria-hidden="true">
+     <ellipse cx="118" cy="188" rx="78" ry="11" fill="#120b16" opacity=".35"/>
+     <path d="M53 120 Q24 104 29 78 Q47 87 58 104" fill="none" stroke="#e8d6b5" stroke-width="10" stroke-linecap="round"/>
+     <path d="M57 113 Q64 87 119 92 Q157 94 171 126 L160 164 139 164 132 136 87 137 78 166 56 166 48 137Z" fill="#f2dfba" stroke="#806143" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M65 119 Q103 133 151 116" fill="none" stroke="#fff6df" stroke-width="8" stroke-linecap="round"/>
+     <path d="M128 102 Q130 69 154 50 Q173 35 194 53 L201 81 Q198 108 175 121 L151 126Z" fill="#f5e6cb" stroke="#806143" stroke-width="5"/>
+     <path d="M151 53 Q132 27 145 10 Q165 21 171 48 M185 53 Q203 28 220 40 Q207 58 195 68" fill="#c9964f" stroke="#806143" stroke-width="5" stroke-linejoin="round"/>
+     <path d="M180 89 Q205 80 222 100 Q215 120 187 116 L168 105Z" fill="#f6d6b8" stroke="#806143" stroke-width="4"/>
+     <ellipse cx="218" cy="101" rx="4" ry="3" fill="#8d493e"/>
+     <ellipse cx="179" cy="78" rx="8" ry="11" fill="#fff"/><circle cx="181" cy="79" r="5" fill="#272019"/><circle cx="183" cy="76" r="2" fill="#fff"/>
+     <path d="M187 109 Q201 119 214 108" fill="none" stroke="#874238" stroke-width="3" stroke-linecap="round"/>
+     <path d="M64 88 Q53 57 69 42 Q82 62 83 83 M94 86 Q95 55 113 44 Q120 71 109 94" fill="none" stroke="#fff7e6" stroke-width="9" stroke-linecap="round"/>
+     <path d="M56 159 L52 190 77 190 81 161 M140 159 L139 190 164 190 161 159" fill="#eee0c3" stroke="#806143" stroke-width="5"/>
+     <path d="M61 93 Q79 83 91 94" fill="none" stroke="#d7b98d" stroke-width="4"/>
+     <path d="M70 105 Q82 97 94 106" fill="none" stroke="#d7b98d" stroke-width="4"/>
+     <path d="M76 116 Q88 107 99 116" fill="none" stroke="#d7b98d" stroke-width="4"/>
+     <path d="M83 128 Q94 119 105 128" fill="none" stroke="#d7b98d" stroke-width="4"/>
+     <path d="M77 90 Q66 79 70 66 Q85 70 89 84" fill="#f2dfba" stroke="#806143" stroke-width="4"/>
+     <path d="M94 92 Q92 72 104 61 Q116 78 109 96" fill="#f2dfba" stroke="#806143" stroke-width="4"/>
+     <path d="M91 144 Q115 154 137 142 L143 166 82 166Z" fill="#b3262f" stroke="#762026" stroke-width="4"/>
+     <path d="M100 145 L115 161 129 145" fill="none" stroke="#f6d58b" stroke-width="4"/>
+     <path d="M87 164 L81 183 100 183 104 164 M130 164 L128 183 147 183 144 164" fill="#b3262f" stroke="#762026" stroke-width="4"/>
     </svg>
    </div>
    <div class="scream" aria-hidden="true">Á Á Á!</div>
@@ -138,7 +154,7 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
  </div>
 </section>
 
-<div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ BẮT ĐẦU ĐÊM HỘI</div><div class="music-player" id="music-player" aria-label="Nhạc nền YouTube"><iframe id="yt-music" title="Nhạc nền năm mới" width="220" height="124" src="https://www.youtube.com/embed/tkAwq2_9Ndg?autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fvuviet11.github.io" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ BẮT ĐẦU ĐÊM HỘI</div><div class="music-player" id="music-player" aria-label="Trình phát nhạc năm mới"><button class="music-toggle" id="music-toggle" type="button" aria-label="Phát hoặc tạm dừng nhạc">▶</button><div class="music-meta"><div class="music-name">♫ NHẠC CHÚC MỪNG NĂM MỚI</div><div class="music-state" id="music-state">Chạm màn hình để phát</div></div><iframe id="yt-music" title="Nguồn nhạc nền" src="https://www.youtube.com/embed/tkAwq2_9Ndg?autoplay=0&amp;mute=1&amp;playsinline=1&amp;controls=0&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fvuviet11.github.io" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <script>
 (()=>{
 const messages={
@@ -188,11 +204,22 @@ function enableMusic(){
  win.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*");
  win.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
 }
+document.getElementById("music-toggle").addEventListener("click",e=>{
+ e.stopPropagation();
+ if(!musicStarted){startAudio();return;}
+ const btn=document.getElementById("music-toggle"),state=document.getElementById("music-state");
+ const fn=btn.textContent==="Ⅱ"?"pauseVideo":"playVideo";
+ player.contentWindow?.postMessage(JSON.stringify({event:"command",func:fn,args:[]}),"*");
+ btn.textContent=fn==="pauseVideo"?"▶":"Ⅱ";
+ state.textContent=fn==="pauseVideo"?"Đã tạm dừng":"Đang phát nhạc";
+});
 function startAudio(){
  if(!musicStarted){
   musicStarted=true;
-  document.getElementById("music-player").style.opacity=".98";
+  document.getElementById("music-player").style.opacity="1";
   document.getElementById("music-player").style.pointerEvents="auto";
+  document.getElementById("music-toggle").textContent="Ⅱ";
+  document.getElementById("music-state").textContent="Đang phát nhạc";
   enableMusic();
  }
  try{
