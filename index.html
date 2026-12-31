@@ -78,7 +78,7 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 @media(max-height:650px){.story{bottom:4px}.zodiac-scene{height:clamp(110px,18vh,145px)}.content{padding-top:10px}.year{font-size:clamp(58px,12vh,90px)}.wish,.signature{display:none}}
 @media(prefers-reduced-motion:reduce){.horse,.goat,.envelope,.story-hint{animation:none!important}.story *{transition:none!important}}
 
-</style>
+.horse{display:none!important}.goat{right:calc(50% - 105px);width:clamp(150px,38vw,190px);animation:goatBow .85s 1s ease-in-out both!important;transform:none!important}.zodiac-scene{height:clamp(190px,28dvh,260px);min-height:190px}.story-inner{gap:8px}</style>
 </head>
 <body>
 <div class="skyglow"></div><div class="stars"></div><canvas id="sky"></canvas>
@@ -112,32 +112,28 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
      <path d="M59 162 L54 190 78 190 82 163 M144 160 L143 190 166 190 163 160" fill="#51271e" stroke="#63301f" stroke-width="5"/>
     </svg>
    </div>
-   <div class="goat" aria-label="Linh vật dê năm 2027">
-    <svg viewBox="0 0 240 210" role="img" aria-hidden="true">
-     <ellipse cx="118" cy="188" rx="78" ry="11" fill="#120b16" opacity=".35"/>
-     <path d="M53 120 Q24 104 29 78 Q47 87 58 104" fill="none" stroke="#e8d6b5" stroke-width="10" stroke-linecap="round"/>
-     <path d="M57 113 Q64 87 119 92 Q157 94 171 126 L160 164 139 164 132 136 87 137 78 166 56 166 48 137Z" fill="#f2dfba" stroke="#806143" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M65 119 Q103 133 151 116" fill="none" stroke="#fff6df" stroke-width="8" stroke-linecap="round"/>
-     <path d="M128 102 Q130 69 154 50 Q173 35 194 53 L201 81 Q198 108 175 121 L151 126Z" fill="#f5e6cb" stroke="#806143" stroke-width="5"/>
-     <path d="M151 53 Q132 27 145 10 Q165 21 171 48 M185 53 Q203 28 220 40 Q207 58 195 68" fill="#c9964f" stroke="#806143" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M180 89 Q205 80 222 100 Q215 120 187 116 L168 105Z" fill="#f6d6b8" stroke="#806143" stroke-width="4"/>
+   <div class="goat" aria-label="Dê năm 2027 mặc áo đỏ cầm thiệp chúc mừng">
+    <svg viewBox="0 0 240 230" role="img" aria-hidden="true">
+     <ellipse cx="120" cy="211" rx="75" ry="10" fill="#120b16" opacity=".35"/>
+     <path d="M48 115 Q24 94 31 69 Q49 78 60 99 M157 108 Q180 83 199 91 Q193 112 173 126" fill="#f5e8ce" stroke="#806143" stroke-width="5"/>
+     <path d="M63 112 Q69 88 119 91 Q163 95 171 130 L158 177 137 177 131 145 88 145 79 178 57 178 49 139Z" fill="#f5e8ce" stroke="#806143" stroke-width="5"/>
+     <path d="M72 112 Q108 126 153 113" fill="none" stroke="#fff8e8" stroke-width="8" stroke-linecap="round"/>
+     <path d="M129 98 Q130 64 153 48 Q174 34 194 53 L200 81 Q198 108 174 120 L151 124Z" fill="#f5e8ce" stroke="#806143" stroke-width="5"/>
+     <path d="M151 51 Q132 24 146 9 Q166 21 171 47 M184 53 Q202 28 220 40 Q207 58 195 68" fill="#d4a35c" stroke="#806143" stroke-width="5"/>
+     <path d="M179 89 Q205 80 222 100 Q215 120 187 116 L168 105Z" fill="#f6d6b8" stroke="#806143" stroke-width="4"/>
      <ellipse cx="218" cy="101" rx="4" ry="3" fill="#8d493e"/>
      <ellipse cx="179" cy="78" rx="8" ry="11" fill="#fff"/><circle cx="181" cy="79" r="5" fill="#272019"/><circle cx="183" cy="76" r="2" fill="#fff"/>
      <path d="M187 109 Q201 119 214 108" fill="none" stroke="#874238" stroke-width="3" stroke-linecap="round"/>
      <path d="M64 88 Q53 57 69 42 Q82 62 83 83 M94 86 Q95 55 113 44 Q120 71 109 94" fill="none" stroke="#fff7e6" stroke-width="9" stroke-linecap="round"/>
-     <path d="M56 159 L52 190 77 190 81 161 M140 159 L139 190 164 190 161 159" fill="#eee0c3" stroke="#806143" stroke-width="5"/>
-     <path d="M61 93 Q79 83 91 94" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M70 105 Q82 97 94 106" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M76 116 Q88 107 99 116" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M83 128 Q94 119 105 128" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M77 90 Q66 79 70 66 Q85 70 89 84" fill="#f2dfba" stroke="#806143" stroke-width="4"/>
-     <path d="M94 92 Q92 72 104 61 Q116 78 109 96" fill="#f2dfba" stroke="#806143" stroke-width="4"/>
-     <path d="M91 144 Q115 154 137 142 L143 166 82 166Z" fill="#b3262f" stroke="#762026" stroke-width="4"/>
-     <path d="M100 145 L115 161 129 145" fill="none" stroke="#f6d58b" stroke-width="4"/>
-     <path d="M87 164 L81 183 100 183 104 164 M130 164 L128 183 147 183 144 164" fill="#b3262f" stroke="#762026" stroke-width="4"/>
+     <path d="M91 151 Q115 160 137 147 L145 177 82 177Z" fill="#b3262f" stroke="#762026" stroke-width="4"/>
+     <path d="M101 151 L115 165 129 151" fill="none" stroke="#f6d58b" stroke-width="4"/>
+     <path d="M77 173 L70 207 92 207 101 177 M135 175 L137 207 158 207 151 174" fill="#b3262f" stroke="#762026" stroke-width="4"/>
+     <path d="M145 143 Q158 132 168 143 L179 153" fill="none" stroke="#f5e8ce" stroke-width="9" stroke-linecap="round"/>
+     <rect x="154" y="133" width="68" height="48" rx="5" fill="#fff4d7" stroke="#d6a64c" stroke-width="4"/>
+     <path d="M160 143 H216 M160 151 H216" stroke="#b3262f" stroke-width="3"/>
+     <text x="188" y="165" text-anchor="middle" font-size="9" font-weight="bold" fill="#8b2229">CHÚC MỪNG</text>
     </svg>
-   </div>
-   <div class="scream" aria-hidden="true">Á Á Á!</div>
+   </div>   <div class="scream" aria-hidden="true">Á Á Á!</div>
    <div class="kick-flash">💥</div>
    <div class="offer-text">Mình là linh vật 2027!<br>Xin gửi bạn món quà đầu năm.</div>
    <button class="envelope" id="open-envelope" aria-label="Nhận và mở phong thư chúc mừng năm mới"></button>
