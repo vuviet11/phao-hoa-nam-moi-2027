@@ -1,125 +1,76 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#070b22">
-  <title>Chúc Mừng Năm Mới!</title>
-  <style>
-    :root { color-scheme: dark; --gold:#ffd978; --pink:#ff7fc8; }
-    * { box-sizing:border-box }
-    html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#050817; font-family:system-ui,-apple-system,"Segoe UI",sans-serif }
-    body { background:radial-gradient(ellipse at 50% 110%,#18295a 0%,#0b1230 42%,#030611 100%); }
-    canvas { position:fixed; inset:0; width:100%; height:100%; }
-    .stars { position:fixed; inset:0; pointer-events:none; opacity:.65;
-      background-image:radial-gradient(2px 2px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 32% 42%,#fff 98%,transparent),radial-gradient(2px 2px at 76% 16%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 48%,#fff 98%,transparent),radial-gradient(1px 1px at 55% 9%,#fff 98%,transparent),radial-gradient(2px 2px at 7% 69%,#fff 98%,transparent),radial-gradient(1px 1px at 66% 70%,#fff 98%,transparent);
-      background-size:420px 320px; }
-    .content { position:fixed; z-index:2; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; pointer-events:none; }
-    .eyebrow { color:#d8e4ff; letter-spacing:.34em; font-size:clamp(10px,2vw,14px); text-transform:uppercase; text-shadow:0 0 16px #7bbcff; animation:fade 2s both; }
-    h1 { margin:12px 0 2px; font-size:clamp(42px,10vw,112px); line-height:1.03; font-weight:900; letter-spacing:-.055em;
-      background:linear-gradient(100deg,#fff4bd,#ffca63 35%,#fff 53%,#ff9bd4 78%,#ffe7a3); background-size:220% auto;
-      -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 5px 22px #ffb34766); animation:shine 5s linear infinite, rise 1.5s both; }
-    .year { font-size:clamp(64px,16vw,170px); font-weight:950; letter-spacing:.04em; line-height:1; color:#fff; text-shadow:0 0 12px #fff,0 0 35px #ffbd59,0 0 75px #ff4e9b; animation:pulse 2.5s ease-in-out infinite; }
-    .wish { max-width:720px; margin:22px auto 0; color:#f3f5ff; font-size:clamp(15px,2.5vw,22px); line-height:1.6; text-shadow:0 2px 12px #000; animation:fade 2.5s both; }
-    .signature { margin-top:18px; color:var(--gold); font-size:clamp(13px,2vw,17px); letter-spacing:.08em; }
-    .actions { position:fixed; z-index:4; bottom:22px; left:50%; transform:translateX(-50%); display:flex; gap:10px; align-items:center; }
-    button { pointer-events:auto; border:1px solid #ffffff55; border-radius:999px; padding:11px 18px; color:white; background:#101a3dcc; backdrop-filter:blur(12px); font:600 13px system-ui; cursor:pointer; box-shadow:0 5px 25px #0005; }
-    button:hover { background:#26376a; transform:translateY(-1px) }
-    .hint { position:fixed; z-index:3; top:18px; right:18px; color:#c7d4f5aa; font-size:11px; letter-spacing:.08em; }
-    @keyframes shine { to { background-position:220% center } }
-    @keyframes rise { from { opacity:0; transform:translateY(24px) } to { opacity:1; transform:none } }
-    @keyframes fade { from {opacity:0} to {opacity:1} }
-    @keyframes pulse { 50% { transform:scale(1.035); filter:brightness(1.25) } }
-    @media(max-height:560px) { .wish{margin-top:10px}.signature{margin-top:8px}.year{font-size:clamp(52px,13vh,100px)} }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050719">
+<title>Đêm hội pháo hoa · Chúc mừng năm mới 2027</title>
+<style>
+:root{--gold:#ffe09a;--pink:#ff8acb;--blue:#8bdcff}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;min-height:100%;overflow:hidden;background:#030511;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+body{background:radial-gradient(ellipse at 50% 115%,#26376d 0%,#111a43 32%,#070b24 64%,#02040e 100%)}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+.skyglow{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#273c7b33,transparent 55%),linear-gradient(180deg,#02040b22,transparent 55%,#030511aa)}
+.stars{position:fixed;inset:0;z-index:0;opacity:.7;pointer-events:none;background-image:radial-gradient(2px 2px at 8% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 27% 32%,#fff 98%,transparent),radial-gradient(2px 2px at 78% 14%,#fff 98%,transparent),radial-gradient(1px 1px at 92% 42%,#fff 98%,transparent),radial-gradient(1px 1px at 55% 8%,#fff 98%,transparent),radial-gradient(2px 2px at 17% 72%,#fff 98%,transparent),radial-gradient(1px 1px at 69% 67%,#fff 98%,transparent);background-size:370px 290px}
+.content{position:fixed;z-index:3;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(14px,3vw,38px);pointer-events:none}
+.kicker{font-size:clamp(10px,1.5vw,14px);letter-spacing:.42em;text-transform:uppercase;color:#e1eaff;text-shadow:0 0 18px #8bdcff;animation:fade 2s both}
+h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:950;letter-spacing:-.055em;background:linear-gradient(100deg,#fff8d7 0%,#ffc85b 24%,#fff 43%,#ff9bcf 66%,#ffe7a6 85%,#fff);background-size:260% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px #ffbd5966);animation:shine 7s linear infinite,rise 1.4s both}
+.year{font-size:clamp(76px,17vw,190px);font-weight:1000;letter-spacing:.045em;line-height:.98;color:#fff;text-shadow:0 0 9px #fff,0 0 28px #ffca65,0 0 65px #ff4c9c,0 0 110px #ffb347;animation:pulse 3s ease-in-out infinite}
+.rule{width:min(340px,55vw);height:1px;margin:clamp(8px,2vh,20px) auto;background:linear-gradient(90deg,transparent,#ffe4a1,#fff,#ff9bd4,transparent);box-shadow:0 0 14px #ffd978}
+.greeting{font-size:clamp(15px,2.3vw,23px);font-weight:800;letter-spacing:.045em;color:#ffe4a1;text-shadow:0 0 20px #ff9e4d;max-width:950px}
+.wish{max-width:850px;margin:14px auto 0;color:#f6f7ff;font-size:clamp(14px,1.8vw,20px);line-height:1.65;text-shadow:0 2px 15px #000,0 0 18px #263b78;animation:fade 2.4s both}
+.signature{margin-top:16px;color:#ffdf91;font-size:clamp(13px,1.7vw,18px);font-weight:750;letter-spacing:.06em;text-shadow:0 0 16px #ff9c52}
+.tap{position:fixed;z-index:5;bottom:18px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.12em;color:#d9e5ffad;text-shadow:0 1px 8px #000;pointer-events:none;animation:blink 2s ease-in-out infinite;white-space:nowrap}
+@keyframes shine{to{background-position:260% center}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pulse{50%{transform:scale(1.035);filter:brightness(1.25)}}@keyframes blink{50%{opacity:.38}}
+@media(max-height:650px){.year{font-size:clamp(60px,13vh,125px)}.wish{font-size:clamp(12px,2.2vh,16px);line-height:1.45;margin-top:8px}.signature{margin-top:8px}.rule{margin:8px auto}}
+@media(max-width:520px){.content{padding:18px}.kicker{letter-spacing:.24em}.wish{max-width:96%}}
+</style>
 </head>
 <body>
-  <canvas id="sky"></canvas><div class="stars"></div>
-  <main class="content">
-    <div class="eyebrow">Một khởi đầu mới · Một hành trình mới</div>
-    <h1>CHÚC MỪNG</h1>
-    <div class="year">2027</div>
-    <div class="signature" id="greeting" style="font-size:clamp(16px,2.5vw,22px);margin-top:20px">✨ HAPPY NEW YEAR ✨</div>
-    <p class="wish" id="wish">Chúc bạn và gia đình một năm mới bình an, mạnh khỏe, hạnh phúc. Mong mọi điều tốt đẹp sẽ đến!</p>
-    <div class="signature" id="signature">✨ HAPPY NEW YEAR 2027 ✨</div>
-  </main>
-  <div class="hint">ÂM THANH CÓ THỂ BẬT / TẮT</div>
-  <div class="actions">
-    <button id="sound">🔊 Bật âm thanh</button>
-    <button id="again">🎆 Bắn pháo hoa</button>
-  </div>
+<div class="skyglow"></div><div class="stars"></div><canvas id="sky"></canvas>
+<main class="content">
+<div class="kicker">Đêm hội ánh sáng · Khởi đầu rực rỡ</div>
+<h1>CHÚC MỪNG</h1><div class="year">2027</div><div class="rule"></div>
+<div class="greeting" id="greeting">✨ HAPPY NEW YEAR ✨</div>
+<p class="wish" id="wish">Chúc bạn và gia đình một năm mới bình an, mạnh khỏe, hạnh phúc. Mong mọi điều tốt đẹp sẽ đến!</p>
+<div class="signature" id="signature">✨ VẠN SỰ NHƯ Ý · AN KHANG THỊNH VƯỢNG ✨</div>
+</main>
+<div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ KÍCH HOẠT NHẠC & BÙNG NỔ PHÁO HOA</div>
 <script>
-(() => {
-  const messages = {
-    "me": {
-      greeting: "❤️ GỬI MẸ ĐỖ THỊ HOA ❤️",
-      wish: "Mẹ ơi, năm mới 2027 con chúc mẹ luôn mạnh khỏe, ăn ngon, ngủ ngon và ngày nào cũng vui. Con biết mẹ luôn là người quan trọng, là chỗ dựa và là hơi ấm của gia đình mình. Con mong mẹ bớt lo nghĩ, dành nhiều thời gian chăm sóc bản thân và luôn an tâm vì chúng con đang lớn lên, trưởng thành từng ngày. Con không mong gì hơn ngoài việc mẹ luôn khỏe, luôn cười và gia đình mình có thật nhiều dịp quây quần bên nhau. Con yêu mẹ!",
-      signature: "❤️ Con yêu mẹ nhiều!"
-    },
-    "anh-duc": {
-      greeting: "🎉 GỬI ANH VŨ XUÂN ĐỨC 🎉",
-      wish: "Anh Đức, năm mới chúc anh thật nhiều sức khỏe và luôn vững vàng trước mọi chuyện. Mong những cố gắng của anh trong công việc và cuộc sống đều được đền đáp xứng đáng; việc khó thì tìm được cách tháo gỡ, dự định ấp ủ thì từng bước thành hiện thực. Chúc anh lúc nào cũng có tinh thần thoải mái, gặp đúng người, đúng cơ hội và có nhiều niềm vui. Dù mỗi người có những kế hoạch riêng, mong anh em mình vẫn luôn quan tâm, chia sẻ và đồng hành với nhau. Chúc mừng năm mới anh!",
-      signature: "🥂 Chúc anh một năm bứt phá!"
-    },
-    "tien-si": {
-      greeting: "🤜🤛 GỬI TRẦN NGUYỄN TIẾN SĨ 🤛🤜",
-      wish: "Từ những ngày lớp 6 cấp 2 đến giờ, khi cả hai đã 24 tuổi, đúng là một chặng đường dài với đủ chuyện vui buồn và kỷ niệm khó quên. Chúc ông năm 2027 sức khỏe dồi dào, công việc hanh thông, tiền vào đều đều, tình duyên thuận lợi và luôn đạt được điều mình mong muốn. Mong tình bạn của chúng ta vẫn bền như vậy, sau này còn nhiều chuyến đi và câu chuyện để kể!",
-      signature: "🔥 Bạn thân từ lớp 6 – mãi chiến hữu!"
-    },
-    "dinh-hoang": {
-      greeting: "🥳 GỬI NGUYỄN ĐÌNH HOÀNG 🥳",
-      wish: "Chúc Hoàng năm mới 2027 luôn khỏe mạnh, vui vẻ và gặp thật nhiều cơ hội tốt. Mong công việc ngày càng suôn sẻ, mục tiêu đặt ra đều hoàn thành, tài lộc ngày một khởi sắc và những điều không vui của năm cũ sẽ ở lại phía sau. Năm mới có thêm nhiều trải nghiệm đáng nhớ nhé!",
-      signature: "🍻 Năm mới vui hết mình nhé!"
-    },
-    "dinh-hoan": {
-      greeting: "🎆 GỬI NGUYỄN ĐÌNH HOÀN 🎆",
-      wish: "Chúc Hoàn năm 2027 nhiều sức khỏe, may mắn và luôn giữ được nhiệt huyết. Chúc mọi kế hoạch đều tiến triển tốt, công việc có bước tiến mới, tài chính vững vàng và cuộc sống có thật nhiều niềm vui. Hy vọng năm nay sẽ mang đến cho ông nhiều bất ngờ thú vị và thành công ngoài mong đợi!",
-      signature: "✨ Chúc ông một năm rực rỡ!"
-    }
-  };
-  const recipient = new URLSearchParams(window.location.search).get("to");
-  const message = messages[recipient];
-  if (message) {
-    document.getElementById("greeting").textContent = message.greeting;
-    document.getElementById("wish").textContent = message.wish;
-    document.getElementById("signature").textContent = message.signature;
-  }
-  const canvas = document.getElementById('sky'), ctx = canvas.getContext('2d');
-  let w, h, dpr, particles = [], rockets = [], soundOn = false, audio;
-  const rand = (a,b) => Math.random()*(b-a)+a;
-  function resize(){ dpr=Math.min(devicePixelRatio||1,2); w=innerWidth; h=innerHeight; canvas.width=w*dpr; canvas.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
-  addEventListener('resize',resize); resize();
-  function tone(freq,duration=.12,type='sine',volume=.035){
-    if(!soundOn) return;
-    try { audio ||= new (window.AudioContext||window.webkitAudioContext)(); const o=audio.createOscillator(),g=audio.createGain(); o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(volume,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration); } catch(e){}
-  }
-  function explode(x,y,color){
-    const count=Math.floor(rand(65,115)), power=rand(2.2,5.2);
-    for(let i=0;i<count;i++){const a=Math.PI*2*i/count+rand(-.08,.08),s=rand(.45,power);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(55,105),max:100,color,size:rand(1,3),drag:.985,gravity:.035});}
-    tone(rand(90,180),.22,'triangle',.045);
-  }
-  function launch(x=rand(w*.12,w*.88),target=rand(h*.12,h*.55)){
-    rockets.push({x,y:h+5,vx:rand(-.7,.7),vy:rand(-9,-13),target,color:`hsl(${rand(0,360)},100%,${rand(55,70)}%)`});
-    tone(rand(300,500),.18,'sawtooth',.012);
-  }
-  let last=0;
-  function frame(t){
-    requestAnimationFrame(frame);
-    ctx.globalCompositeOperation='source-over';ctx.fillStyle='rgba(3,6,17,.22)';ctx.fillRect(0,0,w,h);
-    ctx.globalCompositeOperation='lighter';
-    rockets.forEach((r,i)=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.055;ctx.fillStyle=r.color;ctx.beginPath();ctx.arc(r.x,r.y,2.3,0,Math.PI*2);ctx.fill();if(r.y<=r.target||r.vy>-.5){explode(r.x,r.y,r.color);rockets.splice(i,1);}});
-    particles.forEach((p,i)=>{p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1);});
-    ctx.globalAlpha=1;
-    if(t-last>rand(380,720)){launch();last=t;}
-    if(Math.random()<.012) launch(rand(0,w),rand(h*.08,h*.48));
-  }
-  requestAnimationFrame(frame);
-  function grand(){ for(let i=0;i<9;i++) setTimeout(()=>launch(rand(w*.12,w*.88),rand(h*.12,h*.5)),i*170); }
-  document.getElementById('again').addEventListener('click',grand);
-  document.getElementById('sound').addEventListener('click',async e=>{soundOn=!soundOn;if(soundOn){audio ||= new (window.AudioContext||window.webkitAudioContext)();await audio.resume();tone(660,.15);}e.currentTarget.textContent=soundOn?'🔇 Tắt âm thanh':'🔊 Bật âm thanh';});
-  addEventListener('pointerdown',e=>{if(e.target.tagName!=='BUTTON')launch(e.clientX,rand(h*.12,h*.55));});
-  setTimeout(grand,500); setTimeout(grand,2400);
+(()=>{
+const messages={
+"me":{greeting:"❤️ GỬI MẸ ĐỖ THỊ HOA ❤️",wish:"Mẹ ơi, năm mới 2027 con chúc mẹ luôn mạnh khỏe, ăn ngon, ngủ ngon và ngày nào cũng vui. Con biết mẹ luôn là người quan trọng, là chỗ dựa và là hơi ấm của gia đình mình. Con mong mẹ bớt lo nghĩ, dành nhiều thời gian chăm sóc bản thân và luôn an tâm vì chúng con đang lớn lên, trưởng thành từng ngày. Con không mong gì hơn ngoài việc mẹ luôn khỏe, luôn cười và gia đình mình có thật nhiều dịp quây quần bên nhau. Con yêu mẹ!",signature:"❤️ Con yêu mẹ nhiều!"},
+"anh-duc":{greeting:"🎉 GỬI ANH VŨ XUÂN ĐỨC 🎉",wish:"Anh Đức, năm mới chúc anh thật nhiều sức khỏe và luôn vững vàng trước mọi chuyện. Mong những cố gắng của anh trong công việc và cuộc sống đều được đền đáp xứng đáng; việc khó thì tìm được cách tháo gỡ, dự định ấp ủ thì từng bước thành hiện thực. Chúc anh lúc nào cũng có tinh thần thoải mái, gặp đúng người, đúng cơ hội và có nhiều niềm vui. Dù mỗi người có những kế hoạch riêng, mong anh em mình vẫn luôn quan tâm, chia sẻ và đồng hành với nhau. Chúc mừng năm mới anh!",signature:"🥂 Chúc anh một năm bứt phá!"},
+"tien-si":{greeting:"🤜🤛 GỬI TRẦN NGUYỄN TIẾN SĨ 🤛🤜",wish:"Từ những ngày lớp 6 cấp 2 đến giờ, khi cả hai đã 24 tuổi, đúng là một chặng đường dài với đủ chuyện vui buồn và kỷ niệm khó quên. Chúc ông năm 2027 sức khỏe dồi dào, công việc hanh thông, tiền vào đều đều, tình duyên thuận lợi và luôn đạt được điều mình mong muốn. Mong tình bạn của chúng ta vẫn bền như vậy, sau này còn nhiều chuyến đi và câu chuyện để kể!",signature:"🔥 Bạn thân từ lớp 6 – mãi chiến hữu!"},
+"dinh-hoang":{greeting:"🥳 GỬI NGUYỄN ĐÌNH HOÀNG 🥳",wish:"Chúc Hoàng năm mới 2027 luôn khỏe mạnh, vui vẻ và gặp thật nhiều cơ hội tốt. Mong công việc ngày càng suôn sẻ, mục tiêu đặt ra đều hoàn thành, tài lộc ngày một khởi sắc và những điều không vui của năm cũ sẽ ở lại phía sau. Năm mới có thêm nhiều trải nghiệm đáng nhớ nhé!",signature:"🍻 Năm mới vui hết mình nhé!"},
+"dinh-hoan":{greeting:"🎆 GỬI NGUYỄN ĐÌNH HOÀN 🎆",wish:"Chúc Hoàn năm 2027 nhiều sức khỏe, may mắn và luôn giữ được nhiệt huyết. Chúc mọi kế hoạch đều tiến triển tốt, công việc có bước tiến mới, tài chính vững vàng và cuộc sống có thật nhiều niềm vui. Hy vọng năm nay sẽ mang đến cho ông nhiều bất ngờ thú vị và thành công ngoài mong đợi!",signature:"✨ Chúc ông một năm rực rỡ!"}
+};
+const msg=messages[new URLSearchParams(location.search).get("to")];if(msg){greeting.textContent=msg.greeting;wish.textContent=msg.wish;signature.textContent=msg.signature}
+const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");let w,h,dpr,particles=[],rockets=[],audio=null,musicStarted=false,lastLaunch=0,lastMusic=0;
+const rand=(a,b)=>Math.random()*(b-a)+a;const colors=[45, tada=330,195,275,12,55,215];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener("resize",resize);resize();
+function startAudio(){
+ if(musicStarted)return;musicStarted=true;
+ try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=new AC();audio.resume();const master=audio.createGain();master.gain.value=.62;master.connect(audio.destination);
+ const notes=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,698.46,880,1174.66,1046.5,880,783.99,659.25,783.99,1046.5];
+ const bass=[130.81,164.81,196,174.61];let step=0;
+ function musicTick(){if(!audio||audio.state!=="running")return;const now=audio.currentTime;const f=notes[step%notes.length];const o=audio.createOscillator(),g=audio.createGain();o.type="sawtooth";o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(f*1.003,now+.28);g.gain.setValueAtTime(.0001,now);g.gain.linearRampToValueAtTime(.105,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+.42);o.connect(g);g.connect(master);o.start(now);o.stop(now+.44);
+ if(step%4===0){const b=audio.createOscillator(),bg=audio.createGain();b.type="triangle";b.frequency.value=bass[(step/4)%bass.length|0];bg.gain.setValueAtTime(.0001,now);bg.gain.linearRampToValueAtTime(.16,now+.035);bg.gain.exponentialRampToValueAtTime(.0001,now+.65);b.connect(bg);bg.connect(master);b.start(now);b.stop(now+.66)}
+ step++;setTimeout(musicTick,310)}
+ musicTick();
+ }catch(e){}
+}
+function boomSound(){if(!audio||audio.state!=="running")return;const now=audio.currentTime;const o=audio.createOscillator(),g=audio.createGain();o.type="triangle";o.frequency.setValueAtTime(rand(85,135),now);o.frequency.exponentialRampToValueAtTime(38,now+.42);g.gain.setValueAtTime(.22,now);g.gain.exponentialRampToValueAtTime(.001,now+.48);o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+.5)}
+function explode(x,y,hue){const count=Math.floor(rand(105,175)),power=rand(2.6,6.5);for(let i=0;i<count;i++){const a=Math.PI*2*i/count+rand(-.07,.07),s=rand(.55,power);particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:rand(65,125),max:125,hue:hue+rand(-18,18),size:rand(1.1,3.4),drag:.986,gravity:.035,twinkle:Math.random()>.7})}boomSound()}
+function launch(x=rand(w*.07,w*.93),target=rand(h*.08,h*.57)){const hue=colors[Math.floor(rand(0,colors.length))]+rand(-12,12);rockets.push({x,y:h+8,vx:rand(-.8,.8),vy:rand(-10,-14),target,hue,trail:[]})}
+function grand(){for(let i=0;i<13;i++)setTimeout(()=>launch(rand(w*.06,w*.94),rand(h*.1,h*.55)),i*105)}
+function frame(t){requestAnimationFrame(frame);ctx.globalCompositeOperation="source-over";ctx.fillStyle="rgba(2,4,15,.19)";ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation="lighter";
+for(let i=rockets.length-1;i>=0;i--){const r=rockets[i];r.trail.push([r.x,r.y]);if(r.trail.length>8)r.trail.shift();r.x+=r.vx;r.y+=r.vy;r.vy+=.065;ctx.strokeStyle="hsla("+r.hue+",100%,75%,.65)";ctx.lineWidth=2;ctx.beginPath();r.trail.forEach((p,j)=>j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.fillStyle="hsl("+r.hue+",100%,80%)";ctx.beginPath();ctx.arc(r.x,r.y,2.7,0,Math.PI*2);ctx.fill();if(r.y<=r.target||r.vy>-.2){explode(r.x,r.y,r.hue);rockets.splice(i,1)}}
+for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.vx*=p.drag;p.vy=p.vy*p.drag+p.gravity;p.x+=p.vx;p.y+=p.vy;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max)*(p.twinkle&&p.life%5<2?.45:1);ctx.fillStyle="hsl("+p.hue+",100%,"+(p.twinkle?78:66)+"%)";ctx.shadowBlur=12;ctx.shadowColor="hsl("+p.hue+",100%,65%)";ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.shadowBlur=0;ctx.globalAlpha=1;
+if(t-lastLaunch>rand(240,440)){launch();lastLaunch=t}if(Math.random()<.035)launch(rand(0,w),rand(h*.08,h*.5));
+if(t-lastMusic>10500){grand();lastMusic=t}}
+requestAnimationFrame(frame);setTimeout(grand,350);setTimeout(grand,1800);setTimeout(grand,3800);
+let unlocked=false;function interact(e){if(!unlocked){unlocked=true;startAudio();document.getElementById("tap").style.display="none"}grand();if(e&&e.clientX!==undefined){launch(e.clientX,rand(h*.1,h*.48))}}
+addEventListener("pointerdown",interact,{passive:true});addEventListener("keydown",()=>{if(!unlocked)interact()},{once:true});
 })();
 </script>
-</body>
-</html>
+</body></html>
