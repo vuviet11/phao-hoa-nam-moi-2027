@@ -2,6 +2,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#050719">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://www.google.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="dns-prefetch" href="//www.youtube.com">
 <title>Đêm hội pháo hoa · Chúc mừng năm mới 2027</title>
 <style>
 :root{--gold:#ffe09a;--pink:#ff8acb;--blue:#8bdcff}
@@ -23,7 +27,7 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 @keyframes shine{to{background-position:260% center}}@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pulse{50%{transform:scale(1.035);filter:brightness(1.25)}}@keyframes blink{50%{opacity:.38}}
 @media(max-height:650px){.year{font-size:clamp(60px,13vh,125px)}.wish{font-size:clamp(12px,2.2vh,16px);line-height:1.45;margin-top:8px}.signature{margin-top:8px}.rule{margin:8px auto}}
 @media(max-width:520px){.content{padding:18px}.kicker{letter-spacing:.24em}.wish{max-width:96%}}
-.music-player{position:fixed;z-index:6;right:12px;bottom:12px;width:260px;height:146px;border:1px solid #ffe09a88;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px #0009;background:#080d25;opacity:.98}
+.music-player{position:fixed;z-index:6;right:12px;bottom:12px;width:260px;height:146px;border:1px solid #ffe09a88;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px #0009;background:#080d25;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .music-player iframe{display:block;border:0;width:260px;height:146px}
 @media(max-width:520px){.music-player{width:190px;height:107px;right:8px;bottom:8px}.music-player iframe{width:190px;height:107px}.tap{bottom:120px;max-width:90%;text-align:center}}
 </style>
@@ -37,7 +41,7 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 <p class="wish" id="wish">Chúc bạn và gia đình một năm mới bình an, mạnh khỏe, hạnh phúc. Mong mọi điều tốt đẹp sẽ đến!</p>
 <div class="signature" id="signature">✨ VẠN SỰ NHƯ Ý · AN KHANG THỊNH VƯỢNG ✨</div>
 </main>
-<div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ BẮT ĐẦU ĐÊM HỘI</div><div class="music-player" id="music-player" aria-label="Nhạc nền YouTube"><iframe id="yt-music" title="Nhạc nền năm mới" width="220" height="124" src="about:blank" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ BẮT ĐẦU ĐÊM HỘI</div><div class="music-player" id="music-player" aria-label="Nhạc nền YouTube"><iframe id="yt-music" title="Nhạc nền năm mới" width="220" height="124" src="https://www.youtube.com/embed/tkAwq2_9Ndg?autoplay=1&amp;mute=1&amp;playsinline=1&amp;controls=1&amp;rel=0&amp;enablejsapi=1&amp;origin=https%3A%2F%2Fvuviet11.github.io" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 <script>
 (()=>{
 const messages={
@@ -51,12 +55,23 @@ const msg=messages[new URLSearchParams(location.search).get("to")];if(msg){greet
 const canvas=document.getElementById("sky"),ctx=canvas.getContext("2d");let w,h,dpr,particles=[],rockets=[],waves=[],musicStarted=false,audio=null,lastLaunch=0,lastMusic=0,lastFrame=0;
 const rand=(a,b)=>Math.random()*(b-a)+a;const colors=[45,330,195,275,12,55,215];
 function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}addEventListener("resize",resize);resize();
+const player=document.getElementById("yt-music");
+let playerReady=false;
+player.addEventListener("load",()=>{playerReady=true;if(musicStarted)enableMusic()});
+function enableMusic(){
+ if(!playerReady)return;
+ const win=player.contentWindow;
+ if(!win)return;
+ win.postMessage(JSON.stringify({event:"command",func:"unMute",args:[]}),"*");
+ win.postMessage(JSON.stringify({event:"command",func:"setVolume",args:[100]}),"*");
+ win.postMessage(JSON.stringify({event:"command",func:"playVideo",args:[]}),"*");
+}
 function startAudio(){
- const player=document.getElementById("yt-music");
  if(!musicStarted){
   musicStarted=true;
-  player.src="https://www.youtube.com/embed/tkAwq2_9Ndg?autoplay=1&playsinline=1&controls=1&rel=0";
-  player.style.display="block";
+  document.getElementById("music-player").style.opacity=".98";
+  document.getElementById("music-player").style.pointerEvents="auto";
+  enableMusic();
  }
  try{
   const AC=window.AudioContext||window.webkitAudioContext;
