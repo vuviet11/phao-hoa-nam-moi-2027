@@ -44,10 +44,10 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 .horse,.goat{position:absolute;bottom:3%;width:clamp(105px,14vw,135px);height:auto;filter:drop-shadow(0 12px 12px #0008);user-select:none}
 .horse{display:none!important}
 .horse svg,.goat svg{display:block;width:100%;height:auto;overflow:visible}
-.goat{right:13%;transform-origin:58% 78%;animation:goatCharge 2.15s .25s cubic-bezier(.35,.05,.7,.95) both,goatBow .85s 2.75s ease-in-out forwards}
+.goat{right:13%;transform-origin:58% 78%;cursor:pointer;animation:goatCharge 2.15s .25s cubic-bezier(.35,.05,.7,.95) both,goatBow .85s 2.75s ease-in-out forwards}
 .scream{display:none!important}
 .kick-flash{display:none!important}
-.envelope{position:absolute;right:29%;bottom:13%;width:clamp(88px,14vw,135px);height:clamp(58px,9vw,88px);border:2px solid #a66b35;border-radius:7px;background:linear-gradient(145deg,#fff0c7,#d9a75f);box-shadow:0 8px 22px #0008,0 0 22px #ffdb8c88;cursor:pointer;z-index:2;transform:rotate(-5deg);animation:envelopeOffer 1s 2.5s both, envelopeFloat 2.4s 3.5s ease-in-out infinite}
+.envelope{position:absolute;right:29%;bottom:13%;width:1px;height:1px;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;z-index:2;opacity:0;pointer-events:none}
 .envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#b77c42 50%,transparent 51%),linear-gradient(35deg,transparent 49%,#b77c42 50%,transparent 51%);opacity:.65}
 .envelope:after{content:"♥";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#9f382e;color:#ffe5b3;font-size:15px;box-shadow:0 2px 7px #71301e}
 .offer-text{display:none!important}
@@ -95,29 +95,65 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
   <h2 class="story-title">TẠM BIỆT NĂM CŨ · ĐÓN CHÀO NĂM MỚI</h2>
   <div class="zodiac-scene">
    <div class="zodiac-year year27">2027 · ĐINH MÙI</div>
-   <div class="goat" aria-label="Linh vật dê năm 2027">
+   <div class="goat" id="goat" role="button" tabindex="0" aria-label="Linh vật dê năm 2027 đang cầm phong thư chúc mừng">
     <svg viewBox="0 0 240 210" role="img" aria-hidden="true">
-     <ellipse cx="118" cy="188" rx="78" ry="11" fill="#120b16" opacity=".35"/>
-     <path d="M53 120 Q24 104 29 78 Q47 87 58 104" fill="none" stroke="#e8d6b5" stroke-width="10" stroke-linecap="round"/>
-     <path d="M57 113 Q64 87 119 92 Q157 94 171 126 L160 164 139 164 132 136 87 137 78 166 56 166 48 137Z" fill="#f2dfba" stroke="#806143" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M65 119 Q103 133 151 116" fill="none" stroke="#fff6df" stroke-width="8" stroke-linecap="round"/>
-     <path d="M128 102 Q130 69 154 50 Q173 35 194 53 L201 81 Q198 108 175 121 L151 126Z" fill="#f5e6cb" stroke="#806143" stroke-width="5"/>
-     <path d="M151 53 Q132 27 145 10 Q165 21 171 48 M185 53 Q203 28 220 40 Q207 58 195 68" fill="#c9964f" stroke="#806143" stroke-width="5" stroke-linejoin="round"/>
-     <path d="M180 89 Q205 80 222 100 Q215 120 187 116 L168 105Z" fill="#f6d6b8" stroke="#806143" stroke-width="4"/>
-     <ellipse cx="218" cy="101" rx="4" ry="3" fill="#8d493e"/>
-     <ellipse cx="179" cy="78" rx="8" ry="11" fill="#fff"/><circle cx="181" cy="79" r="5" fill="#272019"/><circle cx="183" cy="76" r="2" fill="#fff"/>
-     <path d="M187 109 Q201 119 214 108" fill="none" stroke="#874238" stroke-width="3" stroke-linecap="round"/>
-     <path d="M64 88 Q53 57 69 42 Q82 62 83 83 M94 86 Q95 55 113 44 Q120 71 109 94" fill="none" stroke="#fff7e6" stroke-width="9" stroke-linecap="round"/>
-     <path d="M56 159 L52 190 77 190 81 161 M140 159 L139 190 164 190 161 159" fill="#eee0c3" stroke="#806143" stroke-width="5"/>
-     <path d="M61 93 Q79 83 91 94" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M70 105 Q82 97 94 106" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M76 116 Q88 107 99 116" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M83 128 Q94 119 105 128" fill="none" stroke="#d7b98d" stroke-width="4"/>
-     <path d="M77 90 Q66 79 70 66 Q85 70 89 84" fill="#f2dfba" stroke="#806143" stroke-width="4"/>
-     <path d="M94 92 Q92 72 104 61 Q116 78 109 96" fill="#f2dfba" stroke="#806143" stroke-width="4"/>
-     <path d="M91 144 Q115 154 137 142 L143 166 82 166Z" fill="#b3262f" stroke="#762026" stroke-width="4"/>
-     <path d="M100 145 L115 161 129 145" fill="none" stroke="#f6d58b" stroke-width="4"/>
-     <path d="M87 164 L81 183 100 183 104 164 M130 164 L128 183 147 183 144 164" fill="#b3262f" stroke="#762026" stroke-width="4"/>
+      <defs>
+       <linearGradient id="goatFur" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#fff8df"/>
+        <stop offset=".65" stop-color="#edd8aa"/>
+        <stop offset="1" stop-color="#cda66f"/>
+       </linearGradient>
+       <linearGradient id="goatFace" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#fffaf0"/>
+        <stop offset="1" stop-color="#efd59c"/>
+       </linearGradient>
+       <linearGradient id="aoRed" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#d94b4d"/>
+        <stop offset="1" stop-color="#8d1f32"/>
+       </linearGradient>
+      </defs>
+      <ellipse cx="120" cy="192" rx="83" ry="12" fill="#100916" opacity=".38"/>
+
+      <path d="M53 132Q36 116 40 92Q54 98 63 112" fill="none" stroke="#dcbf82" stroke-width="12" stroke-linecap="round"/>
+      <path d="M57 123Q63 94 96 88Q135 82 166 103L176 158Q145 178 78 165Z" fill="url(#goatFur)" stroke="#806143" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M67 116Q93 132 124 119Q148 110 167 123" fill="none" stroke="#fff9e7" stroke-width="9" stroke-linecap="round"/>
+
+      <path d="M89 94Q73 67 82 48Q99 60 106 86" fill="url(#goatFur)" stroke="#806143" stroke-width="5"/>
+      <path d="M118 91Q110 62 126 46Q145 62 140 94" fill="url(#goatFur)" stroke="#806143" stroke-width="5"/>
+      <path d="M78 57Q57 48 48 28Q66 20 88 40Q98 48 96 64Z" fill="#c9964f" stroke="#806143" stroke-width="5"/>
+      <path d="M126 55Q139 29 159 18Q170 37 153 63Z" fill="#c9964f" stroke="#806143" stroke-width="5"/>
+
+      <path d="M94 98Q96 56 131 43Q166 31 188 59Q201 77 192 103Q181 127 145 132Z" fill="url(#goatFace)" stroke="#806143" stroke-width="5"/>
+      <path d="M151 56Q159 36 174 29Q187 45 181 66Z" fill="#dfc58f" stroke="#806143" stroke-width="4"/>
+      <ellipse cx="183" cy="90" rx="20" ry="18" fill="#f8dfbd" stroke="#806143" stroke-width="4"/>
+      <ellipse cx="201" cy="91" rx="7" ry="5" fill="#7c493f"/>
+      <ellipse cx="159" cy="76" rx="9" ry="12" fill="#fff"/>
+      <circle cx="161" cy="78" r="5" fill="#352820"/>
+      <circle cx="163" cy="75" r="2" fill="#fff"/>
+      <path d="M181 103Q193 112 205 101" fill="none" stroke="#9a5146" stroke-width="3" stroke-linecap="round"/>
+
+      <path d="M80 131Q62 143 56 164Q80 180 103 157Z" fill="url(#goatFur)" stroke="#806143" stroke-width="5"/>
+      <path d="M169 126Q192 137 199 158Q177 172 153 151Z" fill="url(#goatFur)" stroke="#806143" stroke-width="5"/>
+
+      <g transform="rotate(-4 142 151)">
+       <rect x="107" y="128" width="82" height="57" rx="6" fill="#f4d8a0" stroke="#a26a3a" stroke-width="5"/>
+       <path d="M107 131L148 159L189 131" fill="#ffeab8" stroke="#a26a3a" stroke-width="4" stroke-linejoin="round"/>
+       <path d="M107 182L132 155M189 182L164 155" fill="none" stroke="#b77b43" stroke-width="4"/>
+       <circle cx="148" cy="155" r="12" fill="#b9343b" stroke="#7e2028" stroke-width="3"/>
+       <path d="M148 149C143 145 138 150 141 155C144 161 148 164 148 164C148 164 153 159 156 154C159 149 153 144 148 149Z" fill="#ffe1a0"/>
+       <text x="148" y="177" text-anchor="middle" font-family="Georgia,serif" font-size="9" font-weight="700" fill="#7e2028">2027</text>
+      </g>
+      <path d="M72 150Q85 138 102 150Q108 160 98 168Q84 172 72 160Z" fill="url(#goatFur)" stroke="#806143" stroke-width="4"/>
+      <path d="M178 150Q190 141 201 152Q204 164 192 169Q179 168 171 159Z" fill="url(#goatFur)" stroke="#806143" stroke-width="4"/>
+
+      <path d="M88 162L79 191H103L108 169M135 169L140 191H164L158 162" fill="url(#aoRed)" stroke="#762026" stroke-width="4"/>
+      <path d="M96 151Q123 170 151 151L158 168H87Z" fill="url(#aoRed)" stroke="#762026" stroke-width="4"/>
+      <path d="M122 153L132 169L143 153" fill="none" stroke="#f6d58b" stroke-width="4"/>
+      <path d="M79 191H103M140 191H164" stroke="#762026" stroke-width="7" stroke-linecap="round"/>
+
+      <path d="M70 75Q62 57 68 43Q82 51 88 69" fill="#fff8df" stroke="#806143" stroke-width="4"/>
+      <path d="M118 75Q116 56 126 44Q138 59 134 80" fill="#fff8df" stroke="#806143" stroke-width="4"/>
+      <path d="M92 46Q99 31 112 25Q119 38 114 50" fill="#f3dfb6" stroke="#806143" stroke-width="4"/>
     </svg>
    </div>   <button class="envelope" id="open-envelope" aria-label="Nhận và mở phong thư chúc mừng năm mới"></button>
   </div>
@@ -148,9 +184,9 @@ const msg=messages[new URLSearchParams(location.search).get("to")];if(msg){greet
 const story=document.getElementById("story"),openEnvelope=document.getElementById("open-envelope");
 const letterGreeting=document.getElementById("letter-greeting"),letterWish=document.getElementById("letter-wish"),letterSign=document.getElementById("letter-sign");
 if(msg){letterGreeting.textContent=msg.greeting;letterWish.textContent=msg.wish;letterSign.textContent=msg.signature}
-openEnvelope.addEventListener("click",()=>{
+function openGreetingLetter(){
  if(story.classList.contains("opening")||story.classList.contains("show-letter"))return;
- const rect=openEnvelope.getBoundingClientRect();
+ const rect=document.getElementById("goat").getBoundingClientRect();
  openEnvelope.style.left=rect.left+"px";openEnvelope.style.top=rect.top+"px";
  openEnvelope.style.width=rect.width+"px";openEnvelope.style.height=rect.height+"px";
  openEnvelope.style.setProperty("--fly-x",(innerWidth/2-rect.left-rect.width/2)+"px");
@@ -163,6 +199,12 @@ openEnvelope.addEventListener("click",()=>{
   let i=0;const type=()=>{if(i<full.length){target.textContent+=full.charAt(i++);setTimeout(type,Math.max(12,Math.min(32,900/full.length)));}};
   setTimeout(type,650);
  },1050);
+}
+openEnvelope.addEventListener("click",openGreetingLetter);
+const goat=document.getElementById("goat");
+goat.addEventListener("click",openGreetingLetter);
+goat.addEventListener("keydown",(event)=>{
+ if(event.key==="Enter"||event.key===" "){event.preventDefault();openGreetingLetter();}
 });
 const closeLetter=document.getElementById("letter-close");
 function closeGreetingLetter(e){if(e){e.preventDefault();e.stopPropagation();}story.classList.remove("opening","show-letter");openEnvelope.removeAttribute("style");}
