@@ -97,6 +97,35 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
 @keyframes goatFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-width:520px) and (max-height:400px){.music-player{bottom:170px}.music-embed{height:150px}}
 @media(max-width:520px) and (max-height:350px){.music-player{top:8px;right:8px;bottom:auto;width:44px;padding:5px}.music-player.is-open{width:min(280px,calc(100vw - 16px))}.music-meta{display:none}.music-player.is-open .music-meta{display:block}.music-embed{height:140px}}
+
+/* Keep music controls compact; the YouTube player runs out of sight. */
+.music-embed,.music-player.is-open .music-embed{display:block;position:fixed;left:-220px;bottom:0;width:200px;height:113px;margin:0;overflow:hidden;opacity:0;pointer-events:none}
+.music-player{top:calc(8px + env(safe-area-inset-top));right:8px;bottom:auto;width:min(250px,calc(100vw - 16px))}
+.music-player.is-open{width:min(250px,calc(100vw - 16px))}
+.music-player{z-index:11}
+.music-embed iframe{display:block;width:200px;height:113px}
+
+/* The greeting stays on the paper held by the mascot. */
+.story.show-letter{inset:0;z-index:10;display:grid;place-items:center;padding:12px;pointer-events:auto}
+.story.show-letter .story-inner{width:100%;height:100%;max-height:100%}
+.story.show-letter .zodiac-scene{display:block;position:relative;width:min(440px,92vw);height:min(78dvh,650px);min-height:0}
+.story.show-letter .goat{left:50%;right:auto;top:50%;bottom:auto;width:min(440px,92vw);height:auto;transform:translate(-50%,-50%);animation:none!important}
+.story.show-letter .goat img{width:100%;height:auto}
+.story.show-letter .mascot-letter{display:none}
+.story.show-letter .letter{display:block;position:absolute;z-index:5;left:50%;top:59%;transform:translate(-50%,-50%);transform-origin:center;width:62%;height:26%;max-height:26%;overflow-y:auto;overscroll-behavior:contain;padding:9px 10px;border:1px solid #bd8748;border-radius:9px;color:#56321f;text-align:center;background:linear-gradient(145deg,#fff5dced,#edd19ee8);box-shadow:0 3px 12px #6d3c1d55}
+.story.show-letter .letter:before{display:none}
+.story.show-letter .letter h2{font-size:clamp(12px,2.7vw,16px);line-height:1.1;margin:0 0 4px}
+.story.show-letter .letter .letter-greeting{font-size:clamp(10px,2.3vw,13px);line-height:1.15;margin-bottom:4px}
+.story.show-letter .letter p{font-size:clamp(9px,2vw,12px);line-height:1.25}
+.story.show-letter .letter .letter-sign{font-size:clamp(10px,2.2vw,13px);margin-top:5px;padding-bottom:24px}
+.story.show-letter .letter-close{position:sticky;bottom:0;margin-top:6px;padding:4px 12px;font-size:10px;z-index:1}
+.story.opening .goat-dialogue,.story.opening .story-title,.story.opening .story-hint,.story.opening .year27{opacity:0;transition:opacity .35s}
+.story.opening .goat,.story.show-letter .goat{position:fixed;left:50%;right:auto;top:50%;bottom:auto;width:min(440px,92vw);height:auto;opacity:1;animation:none!important}
+.story.opening .goat{transition:transform .8s cubic-bezier(.2,.8,.2,1);transform:translate(-50%,-50%) scale(1.12)}
+.story.show-letter .goat{transform:translate(-50%,-50%) scale(1)}
+@media(min-width:521px){.goat-dialogue{left:auto;right:calc(5% + clamp(145px,16vw,160px));width:min(260px,54%)}}
+@media(max-width:520px){.story.show-letter .zodiac-scene{width:min(440px,96vw);height:min(78dvh,650px)}.story.show-letter .goat{width:min(440px,96vw)}.story.show-letter .letter{width:62%;height:26%;max-height:26%;padding:6px 7px}.story.show-letter .letter h2{font-size:12px}.story.show-letter .letter-greeting{font-size:10px}.story.show-letter .letter p{font-size:9px;line-height:1.2}.story.show-letter .letter-sign{font-size:10px}}
+body.letter-open .content,body.letter-open .tap{opacity:0;visibility:hidden}
 </style>
 </head>
 <body>
@@ -114,9 +143,16 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
   <h2 class="story-title">TẠM BIỆT NĂM CŨ · ĐÓN CHÀO NĂM MỚI</h2>
   <div class="zodiac-scene">
    <div class="zodiac-year year27">2027 · ĐINH MÙI</div>
-   <div class="goat" id="goat" role="button" tabindex="0" aria-label="Linh vật dê năm 2027 đang cầm phong thư chúc mừng">
+   <div class="goat" id="goat">
     <img src="goat-mascot.png" alt="Linh vật dê chibi mặc áo đỏ cầm lì xì">
      <div class="mascot-letter" aria-hidden="true">THƯ 2027</div>
+     <article class="letter" id="letter">
+      <h2>Chúc Mừng Năm Mới 2027!</h2>
+      <div class="letter-greeting" id="letter-greeting">Gửi bạn thân mến,</div>
+      <p id="letter-wish">Chúc bạn một năm mới an khang, thịnh vượng, vạn sự như ý.</p>
+      <div class="letter-sign" id="letter-sign">✨ Vạn sự như ý ✨</div>
+      <button class="letter-close" id="letter-close" type="button">Đóng thư</button>
+     </article>
     <svg viewBox="0 0 240 210" role="img" aria-hidden="true">
       <defs>
        <linearGradient id="goatFur" x1="0" y1="0" x2="1" y2="1">
@@ -181,20 +217,13 @@ h1{margin:12px 0 0;font-size:clamp(34px,8vw,94px);line-height:1.02;font-weight:9
    <button class="envelope" id="open-envelope" type="button" aria-label="Nhấn để mở thư chúc mừng năm mới">MỞ THƯ</button>
   </div>
   <div class="story-hint" id="story-hint">✉️ Chạm vào phong thư để nhận lời chúc ✨</div>
-  <article class="letter" id="letter">
-   <h2>Chúc Mừng Năm Mới 2027!</h2>
-   <div class="letter-greeting" id="letter-greeting">Gửi bạn thân mến,</div>
-   <p id="letter-wish">Chúc bạn một năm mới an khang, thịnh vượng, vạn sự như ý.</p>
-   <div class="letter-sign" id="letter-sign">✨ Vạn sự như ý ✨</div>
-   <button class="letter-close" id="letter-close" type="button">Đóng thư</button>
-  </article>
  </div>
 </section>
 
 <div class="tap" id="tap">CHẠM MÀN HÌNH ĐỂ BẮT ĐẦU ĐÊM HỘI</div>
-<div class="music-player" id="music-player" aria-label="Trình phát nhạc YouTube">
- <div class="music-toolbar"><button class="music-toggle" id="music-toggle" type="button" aria-label="Phát nhạc trên YouTube">▶</button><div class="music-meta"><div class="music-name">♫ NHẠC BẠN CHỌN · YOUTUBE</div><div class="music-state" id="music-state">Chạm để nghe nhạc</div></div></div>
- <div class="music-embed" id="music-embed"><iframe id="music-frame" title="Nhạc năm mới trên YouTube" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="music-player" id="music-player" aria-label="Trình phát nhạc nền">
+ <div class="music-toolbar"><button class="music-toggle" id="music-toggle" type="button" aria-label="Phát nhạc nền">▶</button><div class="music-meta"><div class="music-name">♫ NHẠC BẠN CHỌN</div><div class="music-state" id="music-state">Chạm để nghe nhạc</div></div></div>
+ <div class="music-embed" id="music-embed" aria-hidden="true"><iframe id="music-frame" title="Nhạc năm mới trên YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe></div>
 </div>
 <script>
 (()=>{
@@ -213,28 +242,18 @@ const letterGreeting=document.getElementById("letter-greeting"),letterWish=docum
 if(msg){letterGreeting.textContent=msg.greeting;letterWish.textContent=msg.wish;letterSign.textContent=msg.signature}
 function openGreetingLetter(){
  if(story.classList.contains("opening")||story.classList.contains("show-letter"))return;
- const rect=document.getElementById("goat").getBoundingClientRect();
- openEnvelope.style.left=rect.left+"px";openEnvelope.style.top=rect.top+"px";
- openEnvelope.style.width=rect.width+"px";openEnvelope.style.height=rect.height+"px";
- openEnvelope.style.setProperty("--fly-x",(innerWidth/2-rect.left-rect.width/2)+"px");
- openEnvelope.style.setProperty("--fly-y",(innerHeight/2-rect.top-rect.height/2)+"px");
  story.classList.add("opening");
+ document.body.classList.add("letter-open");
  setTimeout(()=>{
   story.classList.add("show-letter");
   const target=letterWish,full=msg?msg.wish:target.textContent;
-  target.textContent="";
-  let i=0;const type=()=>{if(i<full.length){target.textContent+=full.charAt(i++);setTimeout(type,Math.max(12,Math.min(32,900/full.length)));}};
-  setTimeout(type,650);
+  target.textContent=full;
+  closeLetter.focus();
  },1050);
 }
 openEnvelope.addEventListener("click",openGreetingLetter);
-const goat=document.getElementById("goat");
-goat.addEventListener("click",openGreetingLetter);
-goat.addEventListener("keydown",(event)=>{
- if(event.key==="Enter"||event.key===" "){event.preventDefault();openGreetingLetter();}
-});
 const closeLetter=document.getElementById("letter-close");
-function closeGreetingLetter(e){if(e){e.preventDefault();e.stopPropagation();}story.classList.remove("opening","show-letter");openEnvelope.removeAttribute("style");}
+function closeGreetingLetter(e){if(e){e.preventDefault();e.stopPropagation();}story.classList.remove("opening","show-letter");document.body.classList.remove("letter-open");openEnvelope.focus();}
 closeLetter.addEventListener("click",closeGreetingLetter);
 closeLetter.addEventListener("pointerup",closeGreetingLetter);
 
@@ -247,11 +266,11 @@ document.getElementById("music-toggle").addEventListener("click",e=>{
  const button=document.getElementById("music-toggle"),state=document.getElementById("music-state");
  if(musicPlayer.classList.contains("is-open")){
   musicPlayer.classList.remove("is-open");musicFrame.src="about:blank";button.textContent="▶";
-  button.setAttribute("aria-label","Phát nhạc trên YouTube");state.textContent="Chạm để nghe nhạc";
+  button.setAttribute("aria-label","Phát nhạc nền");state.textContent="Chạm để nghe nhạc";
  }else{
   musicPlayer.classList.add("is-open");
-  musicFrame.src="https://www.youtube-nocookie.com/embed/tkAwq2_9Ndg?autoplay=1&controls=1&loop=1&playlist=tkAwq2_9Ndg&playsinline=1&rel=0";
-  button.textContent="×";button.setAttribute("aria-label","Đóng trình phát nhạc");state.textContent="Nếu chưa phát, hãy chạm ▶ trong video";
+  musicFrame.src="https://www.youtube-nocookie.com/embed/tkAwq2_9Ndg?autoplay=1&controls=0&loop=1&playlist=tkAwq2_9Ndg&playsinline=1&rel=0";
+  button.textContent="×";button.setAttribute("aria-label","Tắt nhạc nền");state.textContent="Đang phát nhạc · chạm để tắt";
  }
 });
 function unlockAudio(){
